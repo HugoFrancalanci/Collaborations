@@ -4,8 +4,8 @@
 % Author      : H. Francalanci
 %               Biomechanics and Translational Research in Surgery Group
 %               University of Geneva
-% License     : Creative Commons Attribution-NonCommercial 4.0 International
-%               https://creativecommons.org/licenses/by-nc/4.0/legalcode
+% License     : MIT License (see LICENSE.md at the root of the repository)
+%               https://opensource.org/license/mit
 % Date        : October 2026
 % -------------------------------------------------------------------------
 % Description : Scapular muscle activity as a function of humerothoracic

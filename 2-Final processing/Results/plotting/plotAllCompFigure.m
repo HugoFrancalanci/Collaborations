@@ -6,8 +6,8 @@ function plotAllCompFigure(patientMeans, CONDITIONS_ORDERED, COND_LABELS, COLORS
 % Author      : H. Francalanci
 %               Biomechanics and Translational Research in Surgery Group
 %               University of Geneva
-% License     : Creative Commons Attribution-NonCommercial 4.0 International
-%               https://creativecommons.org/licenses/by-nc/4.0/legalcode
+% License     : MIT License (see LICENSE.md at the root of the repository)
+%               https://opensource.org/license/mit
 % Date        : July 2026
 % -------------------------------------------------------------------------
 % Description : Group figures of the kinematic scripts: all 7 conditions

@@ -5,8 +5,8 @@ function idx = filterAnalytic2(Trial)
 % Author      : H. Francalanci
 %               Biomechanics and Translational Research in Surgery Group
 %               University of Geneva
-% License     : Creative Commons Attribution-NonCommercial 4.0 International
-%               https://creativecommons.org/licenses/by-nc/4.0/legalcode
+% License     : MIT License (see LICENSE.md at the root of the repository)
+%               https://opensource.org/license/mit
 % Date        : November 2026
 % -------------------------------------------------------------------------
 % Description : Positions of the arm elevation trials (task ANALYTIC2) in the
