@@ -1,3 +1,7 @@
 0-Preprocessing/dependencies/*.exe
 2-Final processing/Results/helpers/local_paths.m
 .claude/
+
+# R session files (local paths, binary workspace)
+.RData
+.Rhistory
