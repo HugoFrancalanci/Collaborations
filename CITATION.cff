@@ -1,0 +1,57 @@
+# DRAFT 2026-11-27, for the root of https://github.com/HugoFrancalanci/Shoulder-STIM
+# TODO before the first release:
+#   - authors of the software (proposed: authors credited for the code; SA and NH listed in the dataset and article only)
+#   - ORCID of each author (optional, format https://orcid.org/0000-0000-0000-0000)
+#   - MIT licence chosen on 2026-11-27: needs the agreement of F. Moissenet (K-LAB files) and K. Co (Python code)
+#   - version and date-released of the release archived on Zenodo
+#   - doi of the software (given by Zenodo at the first GitHub release)
+#   - preferred-citation: the article, once published
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and cite the article and the dataset."
+type: software
+title: "Shoulder-STIM: processing and analysis code for 'Effects of functional electrical stimulation task-specific optimised patterns on perceptual and biomechanical outcomes during arm elevation'"
+authors:
+  - family-names: Francalanci
+    given-names: Hugo
+    affiliation: "Geneva University Hospitals and University of Geneva"
+  - family-names: Co
+    given-names: Kevin
+    affiliation: "Université de Montréal"
+  - family-names: Begon
+    given-names: Mickaël
+    affiliation: "Université de Montréal"
+  - family-names: Moissenet
+    given-names: Florent
+    affiliation: "Geneva University Hospitals and University of Geneva"
+repository-code: "https://github.com/HugoFrancalanci/Shoulder-STIM"
+license: MIT
+version: "1.0.0"
+# date-released: "2026-MM-DD"
+# doi: "10.5281/zenodo.XXXXXXX"
+keywords:
+  - functional electrical stimulation
+  - optimal control
+  - shoulder
+  - scapular kinematics
+  - electromyography
+  - statistical parametric mapping
+references:
+  - type: dataset
+    title: "Data for: Effects of functional electrical stimulation task-specific optimised patterns on perceptual and biomechanical outcomes during arm elevation"
+    authors:
+      - family-names: Francalanci
+        given-names: Hugo
+      - family-names: Co
+        given-names: Kevin
+      - family-names: Holzer
+        given-names: Nicolas
+      - family-names: Armand
+        given-names: Stéphane
+      - family-names: Begon
+        given-names: Mickaël
+      - family-names: Moissenet
+        given-names: Florent
+    publisher:
+      name: Zenodo
+    year: 2026
+    doi: "10.5281/zenodo.24055141"

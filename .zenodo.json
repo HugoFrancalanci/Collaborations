@@ -1,0 +1,25 @@
+{
+  "upload_type": "software",
+  "title": "Shoulder-STIM: processing and analysis code for 'Effects of functional electrical stimulation task-specific optimised patterns on perceptual and biomechanical outcomes during arm elevation'",
+  "description": "MATLAB, Python and R code of the study: preprocessing and processing of the motion capture and EMG recordings (K-LAB upper-limb toolbox), analyses and figure of the article (scapulothoracic kinematics and EMG against thoracohumeral elevation, SPM1D with Holm-Bonferroni correction), stimulation and optimisation code, and statistics of the perceptual ratings. The data are available at https://doi.org/10.5281/zenodo.24055141.",
+  "creators": [
+    {"name": "Francalanci, Hugo", "affiliation": "Geneva University Hospitals and University of Geneva"},
+    {"name": "Co, Kevin", "affiliation": "Université de Montréal"},
+    {"name": "Begon, Mickaël", "affiliation": "Université de Montréal"},
+    {"name": "Moissenet, Florent", "affiliation": "Geneva University Hospitals and University of Geneva"}
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "functional electrical stimulation",
+    "optimal control",
+    "shoulder",
+    "scapular kinematics",
+    "electromyography",
+    "statistical parametric mapping"
+  ],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.24055141", "relation": "references", "scheme": "doi", "resource_type": "dataset"}
+  ],
+  "notes": "Funding: unrestricted donation from Medacta International SA to the Geneva University Hospitals (doctoral position of H. Francalanci); Mitacs Globalink Research Award IT50819."
+}
