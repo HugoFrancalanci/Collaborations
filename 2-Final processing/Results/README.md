@@ -48,7 +48,7 @@ Run the scripts of `pipeline/` in this order. Each extraction script saves its r
 | 5 | `extract_emg_cycles_all_comp.m` | K-LAB files | EMG cache |
 | 6 | `extract_emg_elevation_all_comp.m` | steps 1, 4, 5 | EMG as a function of elevation |
 | 7 | `nested_comparison.m` | steps 1, 4, 6 | article analyses and figure: console tables, `cache_nested_comparison.mat` |
-| 8 | `export_source_data.m` | steps 1 to 7 | `Source_data_Figure5.xlsx`: data and statistics of the article figure and of the thoracohumeral results (text) |
+| 8 | `export_source_data.m` | steps 1 to 7 | `Data_clean_biomechanics.xlsx`: data and statistics of the article figure and of the thoracohumeral results (text) |
 
 Steps 1 to 6 also compare the 7 conditions (ANOVA and 21 pairs, see Statistics) and draw the corresponding figures. These secondary results are not used in the article and are not exported.
 

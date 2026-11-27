@@ -18,7 +18,7 @@
 %               are recoded P01 to P10.
 % -------------------------------------------------------------------------
 % Parameters  : OUT_FILE : output Excel file (in the data folder)
-% Outputs     : Source_data_Figure5.xlsx
+% Outputs     : Data_clean_biomechanics.xlsx
 % -------------------------------------------------------------------------
 % Dependencies: the caches of the pipeline (run steps 1 to 7 first),
 %               helpers/dataDir.m
@@ -32,8 +32,8 @@ disp('=========================================');
 HERE = fileparts(fileparts(mfilename('fullpath')));
 addpath(fullfile(HERE, 'helpers'));
 
-FINAL_FILE = fullfile(dataDir(), 'Source_data_Figure5.xlsx');
-OUT_FILE = fullfile(tempdir, 'Source_data_Figure5.xlsx');   % written locally: file synchronisation can lock the file
+FINAL_FILE = fullfile(dataDir(), 'Data_clean_biomechanics.xlsx');
+OUT_FILE = fullfile(tempdir, 'Data_clean_biomechanics.xlsx');   % written locally: file synchronisation can lock the file
 if isfile(OUT_FILE), delete(OUT_FILE); end
 
 % -------------------------------------------------------------------------
@@ -60,7 +60,7 @@ OCP_LABEL = 'Optimised (mean)';
 sheets = {};   % {name, description} for the README
 
 % -------------------------------------------------------------------------
-% Figure 5, rows 1 and 2: scapulothoracic angles and deviation from No FES
+% Figure 4, rows 1 and 2: scapulothoracic angles and deviation from No FES
 % -------------------------------------------------------------------------
 J = RH.joints{cellfun(@(j) strcmp(j.name, 'Scapulothoracic'), RH.joints)};
 grid = RH.ELEV_GRID(:);
@@ -85,8 +85,8 @@ for k = 1:numel(iShow)
                           1:nDof, 'UniformOutput', false)]; %#ok<SAGROW>
     end
 end
-writeSheet(longTable(rows, [{'Participant', 'Condition', 'Thoracohumeral elevation (deg)'}, dofNames]), OUT_FILE, 'Fig5_ST_angles');
-sheets(end+1, :) = {'Fig5_ST_angles', ['Figure 5, first row. Scapulothoracic angles of each participant and condition at each ' ...
+writeSheet(longTable(rows, [{'Participant', 'Condition', 'Thoracohumeral elevation (deg)'}, dofNames]), OUT_FILE, 'Fig4_ST_angles');
+sheets(end+1, :) = {'Fig4_ST_angles', ['Figure 4, first row. Scapulothoracic angles of each participant and condition at each ' ...
     'thoracohumeral elevation from 20 to 90 deg (ascending phase).']};
 
 rows = {};
@@ -96,17 +96,17 @@ for ip = find(keepP)'
     rows(end+1, :) = [{PID{ip}, NC.REF_COND, grid}, devR]; %#ok<SAGROW>
     rows(end+1, :) = [{PID{ip}, OCP_LABEL, grid}, devO]; %#ok<SAGROW>
 end
-writeSheet(longTable(rows, [{'Participant', 'Pattern', 'Thoracohumeral elevation (deg)'}, dofNames]), OUT_FILE, 'Fig5_ST_deviation');
-sheets(end+1, :) = {'Fig5_ST_deviation', ['Figure 5, second row. Absolute deviation of each scapulothoracic angle from No FES, ' ...
+writeSheet(longTable(rows, [{'Participant', 'Pattern', 'Thoracohumeral elevation (deg)'}, dofNames]), OUT_FILE, 'Fig4_ST_deviation');
+sheets(end+1, :) = {'Fig4_ST_deviation', ['Figure 4, second row. Absolute deviation of each scapulothoracic angle from No FES, ' ...
     'for Rehab and for the mean of the four optimised patterns (deviation of each pattern, then mean).']};
 
-writeSheet(curveStats(NC.h4, 'Deviation from No FES (deg)'), OUT_FILE, 'Fig5_ST_stats');
-sheets(end+1, :) = {'Fig5_ST_stats', ['Figure 5, second row. Hypothesis test for each angle: deviation from No FES of Rehab vs ' ...
+writeSheet(curveStats(NC.h4, 'Deviation from No FES (deg)'), OUT_FILE, 'Fig4_ST_stats');
+sheets(end+1, :) = {'Fig4_ST_stats', ['Figure 4, second row. Hypothesis test for each angle: deviation from No FES of Rehab vs ' ...
     'mean of the optimised patterns. p-value of the curve, p-value after Holm-Bonferroni correction across the 3 angles, ' ...
     'elevation ranges that differ, and mean values over each range. Signed difference with No FES: + = more than No FES.']};
 
 % -------------------------------------------------------------------------
-% Figure 5, rows 3 and 4: EMG and deviation from No FES
+% Figure 4, rows 3 and 4: EMG and deviation from No FES
 % -------------------------------------------------------------------------
 gridE = EL.ELEV_GRID(:);
 keepE = all(cell2mat(cellfun(@(P) all(~isnan(cat(2, P{iShow})), 2), EL.elevProf, 'UniformOutput', false)), 2);
@@ -119,8 +119,8 @@ for im = 1:numel(MUS)
     end
 end
 writeSheet(longTable(rows, {'Participant', 'Condition', 'Muscle', 'Thoracohumeral elevation (deg)', 'EMG (% of peak)'}), ...
-           OUT_FILE, 'Fig5_EMG');
-sheets(end+1, :) = {'Fig5_EMG', ['Figure 5, third row. EMG envelope of each participant, condition and muscle, expressed as a ' ...
+           OUT_FILE, 'Fig4_EMG');
+sheets(end+1, :) = {'Fig4_EMG', ['Figure 4, third row. EMG envelope of each participant, condition and muscle, expressed as a ' ...
     'percentage of the peak of each trial (mean of the trials), at each thoracohumeral elevation from 20 to 90 deg ' ...
     '(ascending phase).']};
 
@@ -133,22 +133,22 @@ for im = 1:numel(MUS)
     end
 end
 writeSheet(longTable(rows, {'Participant', 'Pattern', 'Muscle', 'Thoracohumeral elevation (deg)', 'Deviation from No FES (% of peak)'}), ...
-           OUT_FILE, 'Fig5_EMG_deviation');
-sheets(end+1, :) = {'Fig5_EMG_deviation', ['Figure 5, fourth row. Absolute deviation of the EMG envelope from No FES, for Rehab ' ...
+           OUT_FILE, 'Fig4_EMG_deviation');
+sheets(end+1, :) = {'Fig4_EMG_deviation', ['Figure 4, fourth row. Absolute deviation of the EMG envelope from No FES, for Rehab ' ...
     'and for the mean of the four optimised patterns (deviation of each pattern, then mean).']};
 
-writeSheet([emgStats(NC.emg, 'Envelope (% of peak)'); emgStats(NC.emgDev, 'Deviation from No FES (% of peak)')], OUT_FILE, 'Fig5_EMG_stats');
-sheets(end+1, :) = {'Fig5_EMG_stats', ['Figure 5, third and fourth rows (exploratory). For each muscle, Rehab vs mean of the ' ...
+writeSheet([emgStats(NC.emg, 'Envelope (% of peak)'); emgStats(NC.emgDev, 'Deviation from No FES (% of peak)')], OUT_FILE, 'Fig4_EMG_stats');
+sheets(end+1, :) = {'Fig4_EMG_stats', ['Figure 4, third and fourth rows (exploratory). For each muscle, Rehab vs mean of the ' ...
     'optimised patterns, on the envelope and on its deviation from No FES. p-value of the curve, p-value after ' ...
     'Holm-Bonferroni correction across the 4 muscles, elevation ranges that differ, and mean values over each range.']};
 
 T = [addvars(curveStats(NC.sensH4, 'Deviation from No FES (deg)'), repmat("Scapulothoracic angle", numel(NC.sensH4), 1), ...
              'Before', 1, 'NewVariableNames', 'Outcome')];
-writeSheet(T, OUT_FILE, 'Fig5_ST_sensitivity');
-writeSheet([emgStats(NC.sensEMGdirect, 'Envelope (% of peak)'); emgStats(NC.sensEMG, 'Deviation from No FES (% of peak)')], OUT_FILE, 'Fig5_EMG_sensitivity');
-sheets(end+1, :) = {'Fig5_ST_sensitivity', sprintf(['Sensitivity analysis. Same test as Fig5_ST_stats on all %d participants, over the ' ...
+writeSheet(T, OUT_FILE, 'Fig4_ST_sensitivity');
+writeSheet([emgStats(NC.sensEMGdirect, 'Envelope (% of peak)'); emgStats(NC.sensEMG, 'Deviation from No FES (% of peak)')], OUT_FILE, 'Fig4_EMG_sensitivity');
+sheets(end+1, :) = {'Fig4_ST_sensitivity', sprintf(['Sensitivity analysis. Same test as Fig4_ST_stats on all %d participants, over the ' ...
     'elevation range common to all of them (%d to %d deg).'], nPat, NC.SENS_GRID(1), NC.SENS_GRID(end))};
-sheets(end+1, :) = {'Fig5_EMG_sensitivity', sprintf(['Sensitivity analysis. Same test as Fig5_EMG_stats on all %d participants, over the ' ...
+sheets(end+1, :) = {'Fig4_EMG_sensitivity', sprintf(['Sensitivity analysis. Same test as Fig4_EMG_stats on all %d participants, over the ' ...
     'elevation range common to all of them (%d to %d deg).'], nPat, NC.SENS_GRID(1), NC.SENS_GRID(end))};
 
 % -------------------------------------------------------------------------

@@ -37,7 +37,7 @@
 %               p-value (maximum |t| over the curve, permutation
 %               distribution), and its clusters are computed at its Holm
 %               threshold.
-%               Article Figure 5: scapulothoracic angles and their deviation
+%               Article Figure 4: scapulothoracic angles and their deviation
 %               from No FES (H4), EMG and its deviation from No FES, with the
 %               Rehab vs OCP bars (thoracohumeral results reported in the
 %               text only).
